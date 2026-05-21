@@ -1,0 +1,14 @@
+[Unit]
+Description=VPN Bandwidth Poller
+After=network.target postgresql.service vpn-backend.service
+
+[Service]
+User=root
+WorkingDirectory=/opt/vpn-app
+EnvironmentFile=/opt/vpn-app/.env
+ExecStart=/opt/vpn-app/venv/bin/python bandwidth_poller.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
